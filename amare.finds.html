@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMARÉ.finds — Vestiaire Féminin &amp; Accessoires</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f3ed;
+      --surface: #fbf8f4;
+      --surface-2: #efe9df;
+      --ink: #241d18;
+      --muted: #6b5e54;
+      --accent: #8c6239;
+      --accent-dark: #5f4023;
+      --border: rgba(36, 29, 24, 0.12);
+      --shadow: 0 18px 45px rgba(36, 29, 24, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: 0; }
+
+    .container {
+      width: min(1180px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* Top bar */
+    .topbar {
+      background: var(--ink);
+      color: #f7f3ed;
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      padding: 0.55rem 0;
+      text-align: center;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(247, 243, 237, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 74px;
+    }
+
+    .brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .brand span { font-style: italic; font-weight: 400; color: var(--accent); }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+      font-size: 0.92rem;
+    }
+    nav a, nav .nav-btn {
+      position: relative;
+      padding: 0.25rem 0;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    nav a:hover, nav .nav-btn:hover { color: var(--ink); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.88rem;
+      transition: transform 0.15s, border-color 0.2s, background 0.2s;
+    }
+    .icon-btn:hover {
+      border-color: var(--accent);
+      background: var(--surface-2);
+    }
+
+    .cart-count {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.12rem 0.48rem;
+      border-radius: 999px;
+    }
+
+    .burger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 3.5rem 0 2.5rem;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.2rem;
+      align-items: center;
+    }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-size: 0.78rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+    h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.6rem, 5vw, 4.3rem);
+      line-height: 1.02;
+      font-weight: 500;
+      margin: 0 0 1.1rem;
+    }
+    h1 em { font-style: italic; color: var(--accent-dark); }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 48ch;
+      margin: 0 0 1.7rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: #f7f3ed;
+      padding: 0.9rem 1.5rem;
+      border-radius: 999px;
+      font-weight: 500;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0.9rem 1.4rem;
+      border-radius: 999px;
+      font-weight: 500;
+      transition: border-color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--accent); }
+
+    .hero-card {
+      background: linear-gradient(155deg, #eadfce, #d8c5ad);
+      border-radius: 26px;
+      padding: 2.2rem;
+      min-height: 410px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(36, 29, 24, 0.08);
+    }
+    .hero-tag {
+      align-self: flex-start;
+      background: rgba(251, 248, 244, 0.88);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .hero-quote {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2rem;
+      line-height: 1.15;
+      color: var(--ink);
+      margin: 1.5rem 0 0.6rem;
+    }
+
+    /* Controls */
+    .catalog-section { padding: 3rem 0 4rem; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.6rem;
+    }
+    .section-head h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2rem, 3.4vw, 2.8rem);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .filter-btn {
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.88rem;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--ink);
+      color: #f7f3ed;
+      border-color: var(--ink);
+    }
+
+    .search-box {
+      position: relative;
+      min-width: min(300px, 100%);
+    }
+    .search-box input {
+      width: 100%;
+      padding: 0.62rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      outline: none;
+    }
+    .search-box input:focus { border-color: var(--accent); }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .thumb {
+      height: 250px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .badge {
+      align-self: flex-start;
+      background: rgba(251, 248, 244, 0.9);
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .card-body {
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+    }
+    .meta {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .card-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.5rem;
+      line-height: 1.1;
+      margin: 0;
+    }
+    .card-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin: 0;
+      flex: 1;
+    }
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid var(--border);
+    }
+    .price { font-weight: 600; font-size: 1rem; }
+    .card-actions { display: flex; gap: 0.45rem; }
+    .btn-sm {
+      padding: 0.48rem 0.82rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .btn-sm.solid {
+      background: var(--ink);
+      color: #f7f3ed;
+      border-color: var(--ink);
+    }
+
+    /* Editorial / Social */
+    .editorial {
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 3.5rem 0;
+    }
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .newsletter-form {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .newsletter-form input {
+      flex: 1 1 220px;
+      padding: 0.8rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    /* Footer */
+    footer {
+      padding: 2.5rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+
+    /* Drawer (Cart) */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 16, 13, 0.5);
+      display: none;
+      z-index: 60;
+    }
+    .backdrop.open { display: block; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(420px, 94vw);
+      height: 100vh;
+      background: var(--surface);
+      z-index: 70;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      padding: 1.4rem;
+      box-shadow: -12px 0 36px rgba(0,0,0,0.16);
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .shipping-bar {
+      background: var(--surface-2);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.86rem;
+      margin: 0.9rem 0;
+    }
+    .progress {
+      height: 6px;
+      background: rgba(36, 29, 24, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.45rem;
+    }
+    .progress > div {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.7rem;
+      background: var(--bg);
+    }
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.15rem 0.55rem;
+      margin-top: 0.4rem;
+    }
+
+    /* Modals (Quick View & Accessories Window) */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(20, 16, 13, 0.58);
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      width: min(760px, 95vw);
+      max-height: 90vh;
+      overflow: auto;
+      background: var(--surface);
+      border-radius: 20px;
+      padding: 1.6rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+    }
+    .modal-head h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 2rem;
+      margin: 0;
+      font-weight: 500;
+    }
+    .acc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    .acc-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+    }
+    .acc-thumb {
+      height: 130px;
+      padding: 0.8rem;
+      display: flex;
+      align-items: flex-start;
+    }
+    .acc-body {
+      padding: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      flex: 1;
+    }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 0.7rem;
+      padding: 1rem 0 1.3rem;
+      border-top: 1px solid var(--border);
+    }
+    .mobile-nav.open { display: flex; }
+
+    .toast {
+      position: fixed;
+      bottom: 1.2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #f7f3ed;
+      padding: 0.7rem 1.2rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s;
+      z-index: 95;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      nav { display: none; }
+      .burger { display: inline-flex; }
+      .hero-grid, .editorial-grid { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 580px) {
+      .grid { grid-template-columns: 1fr; }
+      .icon-btn span.label { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    Livraison offerte dès 120 € • Nouvelles trouvailles en direct sur
+    <a href="https://www.instagram.com/amare_finds?evlk=MXF5ZWMyeml2empnNA==" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">@amare_finds</a>
+  </div>
+
+  <header>
+    <div class="container">
+      <div class="nav-wrap">
+        <a href="#" class="brand">AMARÉ<span>.finds</span></a>
+
+        <nav aria-label="Navigation principale">
+          <a href="#catalogue">Vestiaire</a>
+          <button type="button" class="nav-btn" id="openAccessoriesBtn">Accessoires</button>
+          <a href="#communaute">Communauté</a>
+          <a href="https://www.instagram.com/amare_finds?evlk=MXF5ZWMyeml2empnNA==" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" class="icon-btn" id="openCartBtn" aria-label="Ouvrir le panier">
+            <span>Panier</span>
+            <span class="cart-count" id="cartCount">0</span>
+          </button>
+          <button type="button" class="burger" id="burgerBtn" aria-label="Menu mobile">☰</button>
+        </div>
+      </div>
+
+      <div class="mobile-nav" id="mobileNav">
+        <a href="#catalogue">Vestiaire</a>
+        <button type="button" class="nav-btn" id="openAccessoriesMobileBtn" style="text-align:left;">Fenêtre Accessoires</button>
+        <a href="#communaute">Communauté</a>
+        <a href="https://www.instagram.com/amare_finds?evlk=MXF5ZWMyeml2empnNA==" target="_blank" rel="noopener noreferrer">Instagram (@amare_finds)</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Édition Automne / Hiver • Sélection Féminine</div>
+          <h1>Des pièces <em>solaires</em> &amp; intemporelles.</h1>
+          <p>
+            AMARÉ.finds réunit robes fluides, mailles douces, ensembles structurés et accessoires choisis
+            pour composer un vestiaire féminin sans effort.
+          </p>
+          <div class="cta-row">
+            <a href="#catalogue" class="btn-primary">Découvrir le vestiaire</a>
+            <button type="button" class="btn-secondary" id="openAccessoriesHeroBtn">Fenêtre Accessoires</button>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <span class="hero-tag">Coup de cœur @amare_finds</span>
+          <div>
+            <div class="hero-quote">« Le détail juste, la coupe qui tombe naturellement. »</div>
+            <p style="margin:0; color: var(--muted);">
+              Découvre les nouveautés et les essayages sur
+              <a href="https://www.instagram.com/amare_finds?evlk=MXF5ZWMyeml2empnNA==" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; font-weight:600;">Instagram</a>.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalogue">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Collection</div>
+            <h2>Vestiaire &amp; Accessoires</h2>
+          </div>
+          <p id="resultsMeta" style="margin:0; color:var(--muted); font-size:0.92rem;"></p>
+        </div>
+
+        <div class="toolbar">
+          <div class="filters" id="filterBar">
+            <button type="button" class="filter-btn active" data-cat="all">Tout</button>
+            <button type="button" class="filter-btn" data-cat="Robes">Robes</button>
+            <button type="button" class="filter-btn" data-cat="Mailles">Mailles</button>
+            <button type="button" class="filter-btn" data-cat="Ensembles">Ensembles</button>
+            <button type="button" class="filter-btn" data-cat="Accessoires">Accessoires</button>
+          </div>
+
+          <div class="search-box">
+            <input type="search" id="searchInput" placeholder="Rechercher une pièce, un sac, une maille..." />
+          </div>
+        </div>
+
+        <div class="grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="editorial" id="communaute">
+      <div class="container editorial-grid">
+        <div>
+          <div class="eyebrow">Journal &amp; Réseaux</div>
+          <h2 style="font-family:'Cormorant Garamond',serif; font-size:2.4rem; margin:0 0 0.6rem; font-weight:500;">
+            Rejoins la communauté AMARÉ.finds
+          </h2>
+          <p style="margin:0; color:var(--muted);">
+            Arrivages limités, idées de silhouettes et coulisses de sélection sont partagés en priorité sur
+            <a href="https://www.instagram.com/amare_finds?evlk=MXF5ZWMyeml2empnNA==" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; color:var(--ink); font-weight:600;">instagram.com/amare_finds</a>.
+          </p>
+        </div>
+
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" required placeholder="Ton e-mail pour les ventes privées" />
+          <button type="submit" class="btn-primary">S'inscrire</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div><strong>AMARÉ.finds</strong> — Vestiaire féminin &amp; accessoires</div>
+      <div class="footer-links">
+        <a href="#catalogue">Vestiaire</a>
+        <button type="button" id="openAccessoriesFooterBtn" style="color:var(--muted);">Accessoires</button>
+        <a href="https://www.instagram.com/amare_finds?evlk=MXF5ZWMyeml2empnNA==" target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Cart Drawer -->
+  <aside class="drawer" id="cartDrawer" aria-label="Panier">
+    <div class="modal-head" style="margin-bottom:0.2rem;">
+      <h3 style="margin:0; font-family:'Cormorant Garamond',serif; font-size:1.8rem;">Ton panier</h3>
+      <button type="button" id="closeCartBtn" class="btn-sm">Fermer</button>
+    </div>
+
+    <div class="shipping-bar">
+      <div id="shippingText">Ajoute 120 € pour la livraison offerte.</div>
+      <div class="progress"><div id="shippingProgress"></div></div>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div style="border-top:1px solid var(--border); padding-top:1rem; margin-top:0.8rem;">
+      <div style="display:flex; justify-content:space-between; font-weight:600; margin-bottom:0.8rem;">
+        <span>Total</span>
+        <span id="cartTotal">0 €</span>
+      </div>
+      <button type="button" class="btn-primary" style="width:100%;" id="checkoutBtn">Valider la commande (WhatsApp)</button>
+      <a href="https://www.instagram.com/amare_finds?evlk=MXF5ZWMyeml2empnNA=="
+         target="_blank"
+         rel="noopener noreferrer"
+         class="btn-secondary"
+         style="display:block; text-align:center; width:100%; margin-top:0.6rem;">
+        Commander en DM sur Instagram
+      </a>
+    </div>
+  </aside>
+
+  <!-- Accessories Window Modal -->
+  <div class="modal" id="accessoriesModal" role="dialog" aria-modal="true" aria-labelledby="accTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:0.2rem;">Fenêtre dédiée</div>
+          <h3 id="accTitle">Accessoires AMARÉ.finds</h3>
+        </div>
+        <button type="button" class="btn-sm" data-close-modal="accessoriesModal">Fermer</button>
+      </div>
+
+      <p style="color:var(--muted); margin-top:0;">
+        Sacs, foulards et ceintures pour rehausser tes tenues — découvre aussi nos looks sur
+        <a href="https://www.instagram.com/amare_finds?evlk=MXF5ZWMyeml2empnNA==" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; color:var(--ink); font-weight:600;">@amare_finds</a>.
+      </p>
+
+      <div class="acc-grid" id="accessoriesGrid"></div>
+    </div>
+  </div>
+
+  <!-- Quick View Modal -->
+  <div class="modal" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="qvTitle">Aperçu</h3>
+        <button type="button" class="btn-sm" data-close-modal="quickViewModal">Fermer</button>
+      </div>
+      <div id="qvContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const INSTA_URL = "https://www.instagram.com/amare_finds?evlk=MXF5ZWMyeml2empnNA==";
+    const WHATSAPP_NUMBER = "33600000000"; // Remplace par ton vrai numéro sans + ni espaces
+
+    const PRODUCTS = [
+      { id: 1, name: "Robe Satinée Aurore", category: "Robes", price: 89, tag: "Best-seller", gradient: "linear-gradient(135deg,#e8d6c3,#c69c72)", desc: "Coupe fluide à bretelles fines, tombé lumineux et dos légèrement dégagé." },
+      { id: 2, name: "Pull Maille Douce Solène", category: "Mailles", price: 68, tag: "Nouveau", gradient: "linear-gradient(135deg,#f1e9de,#cbbba6)", desc: "Maille aérienne couleur crème, col bateau et finitions côtelées." },
+      { id: 3, name: "Ensemble Lin Camille", category: "Ensembles", price: 115, tag: "Édition limitée", gradient: "linear-gradient(135deg,#dfd3c3,#9d8267)", desc: "Chemise ample et pantalon taille haute assorti pour une allure chic." },
+      { id: 4, name: "Robe Portefeuille Céleste", category: "Robes", price: 94, tag: "Coup de cœur", gradient: "linear-gradient(135deg,#d9c1ab,#8c6239)", desc: "Ceinture à nouer à la taille, manches souples et longueur midi." },
+      { id: 5, name: "Sac Cabas Alma", category: "Accessoires", price: 79, tag: "Accessoire", gradient: "linear-gradient(135deg,#e6d5c1,#9f7850)", desc: "Grand format structuré façon cuir grainé pour le quotidien." },
+      { id: 6, name: "Carré Soie Claire", category: "Accessoires", price: 42, tag: "Accessoire", gradient: "linear-gradient(135deg,#f4ece1,#d4b48c)", desc: "Foulard doux à porter autour du cou, dans les cheveux ou sur un sac." },
+      { id: 7, name: "Ceinture Boucle Sable", category: "Accessoires", price: 38, tag: "Accessoire", gradient: "linear-gradient(135deg,#d7c3ae,#735335)", desc: "Fine ceinture dorée brossée pour marquer robes et blazers." }
+    ];
+
+    const FREE_SHIPPING_THRESHOLD = 120;
+    let activeCategory = "all";
+    let searchQuery = "";
+    let cart = JSON.parse(localStorage.getItem("amare_cart") || "[]");
+
+    const productGrid = document.getElementById("productGrid");
+    const accessoriesGrid = document.getElementById("accessoriesGrid");
+    const resultsMeta = document.getElementById("resultsMeta");
+    const toastEl = document.getElementById("toast");
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    function saveCart() {
+      localStorage.setItem("amare_cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function addToCart(id) {
+      const product = PRODUCTS.find(p => p.id === id);
+      if (!product) return;
+      const existing = cart.find(item => item.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
+      saveCart();
+      showToast(`${product.name} ajouté au panier`);
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      saveCart();
+    }
+
+    function renderProducts() {
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === "all" || p.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      resultsMeta.textContent = `${filtered.length} pièce${filtered.length > 1 ? "s" : ""}`;
+
+      if (!filtered.length) {
+        productGrid.innerHTML = `<p style="color:var(--muted);">Aucune pièce ne correspond à ta recherche.</p>`;
+        return;
+      }
+
+      productGrid.innerHTML = filtered.map(p => `
+        <article class="card">
+          <div class="thumb" style="background:${p.gradient};">
+            <span class="badge">${p.tag}</span>
+          </div>
+          <div class="card-body">
+            <div class="meta">${p.category}</div>
+            <h3 class="card-title">${p.name}</h3>
+            <p class="card-desc">${p.desc}</p>
+            <div class="card-foot">
+              <span class="price">${p.price} €</span>
+              <div class="card-actions">
+                <button type="button" class="btn-sm" onclick="openQuickView(${p.id})">Aperçu</button>
+                <button type="button" class="btn-sm solid" onclick="addToCart(${p.id})">Ajouter</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderAccessoriesWindow() {
+      const accessories = PRODUCTS.filter(p => p.category === "Accessoires");
+      accessoriesGrid.innerHTML = accessories.map(a => `
+        <div class="acc-card">
+          <div class="acc-thumb" style="background:${a.gradient};">
+            <span class="badge">${a.tag}</span>
+          </div>
+          <div class="acc-body">
+            <strong style="font-family:'Cormorant Garamond',serif; font-size:1.3rem;">${a.name}</strong>
+            <span style="color:var(--muted); font-size:0.86rem; flex:1;">${a.desc}</span>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.4rem;">
+              <strong>${a.price} €</strong>
+              <button type="button" class="btn-sm solid" onclick="addToCart(${a.id})">Ajouter</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderCart() {
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      const totalPrice = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+      document.getElementById("cartCount").textContent = totalQty;
+      document.getElementById("cartTotal").textContent = `${totalPrice} €`;
+
+      const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - totalPrice);
+      const pct = Math.min(100, (totalPrice / FREE_SHIPPING_THRESHOLD) * 100);
+      document.getElementById("shippingProgress").style.width = `${pct}%`;
+      document.getElementById("shippingText").textContent = remaining === 0
+        ? "Livraison offerte débloquée !"
+        : `Encore ${remaining} € pour la livraison offerte.`;
+
+      const cartItems = document.getElementById("cartItems");
+      if (!cart.length) {
+        cartItems.innerHTML = `<p style="color:var(--muted);">Ton panier est vide pour le moment.</p>`;
+        return;
+      }
+
+      cartItems.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <div style="font-weight:600;">${item.name}</div>
+            <div style="color:var(--muted); font-size:0.86rem;">${item.price} € l'unité</div>
+            <div class="qty-box">
+              <button type="button" onclick="changeQty(${item.id}, -1)">−</button>
+              <span>${item.qty}</span>
+              <button type="button" onclick="changeQty(${item.id}, 1)">+</button>
+            </div>
+          </div>
+          <strong>${item.price * item.qty} €</strong>
+        </div>
+      `).join("");
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function openQuickView(id) {
+      const p = PRODUCTS.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById("qvTitle").textContent = p.name;
+      document.getElementById("qvContent").innerHTML = `
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.2rem; align-items:center;">
+          <div style="height:240px; border-radius:14px; background:${p.gradient}; padding:1rem;">
+            <span class="badge">${p.tag}</span>
+          </div>
+          <div>
+            <div class="meta">${p.category}</div>
+            <p style="color:var(--muted);">${p.desc}</p>
+            <p style="font-size:1.25rem; font-weight:600;">${p.price} €</p>
+            <button type="button" class="btn-primary" onclick="addToCart(${p.id}); closeModal('quickViewModal');">
+              Ajouter au panier
+            </button>
+          </div>
+        </div>
+      `;
+      openModal("quickViewModal");
+    }
+
+    // Drawer controls
+    const cartDrawer = document.getElementById("cartDrawer");
+    const backdrop = document.getElementById("backdrop");
+
+    function openCart() {
+      cartDrawer.classList.add("open");
+      backdrop.classList.add("open");
+    }
+    function closeCart() {
+      cartDrawer.classList.remove("open");
+      backdrop.classList.remove("open");
+    }
+
+    document.getElementById("openCartBtn").addEventListener("click", openCart);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    backdrop.addEventListener("click", closeCart);
+
+    // Accessories window triggers
+    ["openAccessoriesBtn", "openAccessoriesMobileBtn", "openAccessoriesHeroBtn", "openAccessoriesFooterBtn"].forEach(id => {
+      document.getElementById(id).addEventListener("click", () => {
+        document.getElementById("mobileNav").classList.remove("open");
+        openModal("accessoriesModal");
+      });
+    });
+
+    document.querySelectorAll("[data-close-modal]").forEach(btn => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.closeModal));
+    });
+
+    // Filters & search
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    // Mobile burger
+    document.getElementById("burgerBtn").addEventListener("click", () => {
+      document.getElementById("mobileNav").classList.toggle("open");
+    });
+
+    // Checkout via WhatsApp + lien Instagram
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if (!cart.length) return showToast("Ton panier est vide");
+      const lines = cart.map(i => `- ${i.name} x${i.qty} (${i.price * i.qty} €)`).join("%0A");
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const msg = `Bonjour AMARÉ.finds, je souhaite commander :%0A${lines}%0ATotal : ${total} €%0A%0AInstagram : ${encodeURIComponent(INSTA_URL)}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    });
+
+    document.getElementById("newsletterForm").addEventListener("submit", e => {
+      e.preventDefault();
+      e.target.reset();
+      showToast("Inscription confirmée !");
+    });
+
+    // Init
+    renderProducts();
+    renderAccessoriesWindow();
+    renderCart();
+  </script>
+</body>
+</html>
+  
